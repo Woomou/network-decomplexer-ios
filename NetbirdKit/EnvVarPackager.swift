@@ -25,6 +25,7 @@ class EnvVarPackager {
         let forceRelayConnection = defaults.bool(forKey: GlobalConstants.keyForceRelayConnection)
 
         envList.put(NetBirdSDKGetEnvKeyNBForceRelay(), value: String(forceRelayConnection))
+        envList.put(NetBirdSDKGetEnvKeyNBUseNetstackMode(), value: "true")
 
         return envList
     }
