@@ -17,7 +17,7 @@ class AddProfileViewModel: ObservableObject {
     @Published var generalError: String?
     @Published var ssoNotSupportedError: String?
 
-    private let defaultManagementServerUrl = "https://api.netbird.io"
+    private let defaultManagementServerUrl = "https://access.re8ch.com:8443"
 
     func create(name: String, serverUrl: String, setupKey: String) {
         clearErrors()

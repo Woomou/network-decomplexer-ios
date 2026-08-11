@@ -19,7 +19,7 @@ struct AddProfileSheet: View {
 
     var onCreated: (() -> Void)?
 
-    private let defaultManagementServerUrl = "https://api.netbird.io"
+    private let defaultManagementServerUrl = "https://access.re8ch.com:8443"
 
     private var isNameValid: Bool {
         !profileName.isEmpty && profileName.range(of: "^[a-zA-Z0-9_-]+$", options: .regularExpression) != nil

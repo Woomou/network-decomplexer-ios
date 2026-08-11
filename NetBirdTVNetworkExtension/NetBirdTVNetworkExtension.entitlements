@@ -8,7 +8,7 @@
     </array>
     <key>com.apple.security.application-groups</key>
     <array>
-        <string>group.io.netbird.app.tv</string>
+        <string>group.com.re8ch.networkdecomplexer.tv</string>
     </array>
 </dict>
 </plist>

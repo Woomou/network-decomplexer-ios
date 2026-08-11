@@ -11,7 +11,7 @@ struct ServerView: View {
     @EnvironmentObject var viewModel: ViewModel
     @StateObject private var serverViewModel = ServerViewModel(configurationFilePath: Preferences.configFile() ?? "", deviceName: Device.getName())
 
-    private let defaultManagementServerUrl = "https://api.netbird.io"
+    private let defaultManagementServerUrl = "https://access.re8ch.com:8443"
 
     @State private var showSetupKeyField = false
     @State private var managementServerUrl = ""

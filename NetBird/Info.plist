@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDisplayName</key>
+	<string>Network Decomplexer</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>inter-variable.ttf</string>
@@ -11,10 +13,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>io.netbird.app</string>
+			<string>com.re8ch.networkdecomplexer</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>netbird</string>
+				<string>network-decomplexer</string>
 			</array>
 		</dict>
 	</array>

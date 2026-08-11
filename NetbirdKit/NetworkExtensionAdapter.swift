@@ -51,10 +51,10 @@ class ConfigSSOListener: NSObject, NetBirdSDKSSOListenerProtocol {
 
 public class NetworkExtensionAdapter: ObservableObject {
 
-    private let logger = Logger(subsystem: "io.netbird.app", category: "NetworkExtensionAdapter")
+    private let logger = Logger(subsystem: "com.re8ch.networkdecomplexer", category: "NetworkExtensionAdapter")
 
     #if os(tvOS)
-    static let defaultManagementURL = "https://api.netbird.io"
+    static let defaultManagementURL = "https://access.re8ch.com:8443"
     #endif
 
     var session: NETunnelProviderSession?
@@ -64,8 +64,8 @@ public class NetworkExtensionAdapter: ObservableObject {
     var extensionID = "io.netbird.app.tv.extension"
     var extensionName = "NetBird"
     #else
-    var extensionID = "io.netbird.app.NetbirdNetworkExtension"
-    var extensionName = "NetBird Network Extension"
+    var extensionID = "com.re8ch.networkdecomplexer.tunnel"
+    var extensionName = "Network Decomplexer"
     #endif
 
     let decoder = PropertyListDecoder()
