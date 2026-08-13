@@ -1,0 +1,47 @@
+name: Update cloud-functions reference
+
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Network Decomplexer
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: false
+
+      - name: Initialize public NetBird Core submodule
+        run: git submodule update --init netbird-core
+
+      - name: Checkout private cloud-functions reference
+        env:
+          GH_TOKEN: ${{ secrets.CLOUD_FUNCTIONS_READ_TOKEN }}
+        run: |
+          test -n "$GH_TOKEN"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" \
+            -c submodule.Infrastructure/cloud-functions.update=checkout \
+            submodule update --init Infrastructure/cloud-functions
+          git -C Infrastructure/cloud-functions fetch origin agent/toolhive-platform-governance
+          git -C Infrastructure/cloud-functions checkout --detach FETCH_HEAD
+
+      - name: Create update pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.NETWORK_DECOMPLEXER_BOT_TOKEN }}
+          branch: automation/update-cloud-functions-reference
+          delete-branch: true
+          commit-message: "chore: update cloud-functions contract reference"
+          title: "Update cloud-functions contract reference"
+          body: |
+            Automated weekly update of the pinned private infrastructure contract.
+            This submodule is development-only and is excluded from application targets.
+          add-paths: Infrastructure/cloud-functions
