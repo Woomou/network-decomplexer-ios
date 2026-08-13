@@ -1,0 +1,33 @@
+name: iOS and macOS platform contract
+
+on:
+  push:
+    branches: [main, codex/network-decomplexer-v0]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.0"
+      - name: Verify shared iOS/macOS policy and data plane
+        run: scripts/verify-platform-contract.sh
+
+  infrastructure-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - name: Verify development-only cloud-functions pin
+        run: |
+          git submodule status Infrastructure/cloud-functions
+          git ls-files --stage Infrastructure/cloud-functions | grep -q '^160000 '
