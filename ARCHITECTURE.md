@@ -1,6 +1,6 @@
-# Network Decomplexer architecture
+# Network Decomplexer iOS and macOS architecture
 
-Network Decomplexer is a GPL-3.0 iOS 18+ fork of the NetBird iOS client. It is
+Network Decomplexer is a GPL-3.0 iOS 18+ and macOS 15+ fork of the NetBird iOS client. It is
 being converted from a route-driven VPN into a single-tunnel, local-policy
 enterprise network agent.
 
@@ -24,6 +24,11 @@ iOS utun
         -> DIRECT (public fail-open only)
 ```
 
+The first macOS product uses Mac Catalyst so the iOS and macOS apps share the
+same Packet Tunnel, policy engine and identity lifecycle. A native macOS System
+Extension is a later distribution option for login-window or machine-wide
+operation and must not create a second concurrent tunnel.
+
 NetBird management, relay and WireGuard identity remain authoritative for
 enterprise access. Mihomo does not replace NetBird ACLs and Kubernetes does not
 make per-request routing decisions.
@@ -37,6 +42,9 @@ make per-request routing decisions.
 - `mobile-core/dataplane`: explicit outbound router and ordered failover.
 - `netbird-core`: submodule pinned to the public Network Decomplexer NetBird
   fork with iOS netstack support.
+- `Infrastructure/cloud-functions`: pinned private development contract for
+  policy schemas, GeoDB generation and K3S egress manifests; never embedded in
+  an application product.
 
 ## Current validation
 
